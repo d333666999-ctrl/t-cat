@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#40583d">
+  <title>T-Cat | 차와 고양이가 있는 티룸</title>
+  <style>
+    /* [수정 안내] 색상은 아래 변수만 바꾸면 사이트 전체에 반영됩니다. */
+    :root {
+      --green:#40583d; --green2:#71875c; --sage:#e6ecdc;
+      --brown:#8b6548; --cream:#faf7ef; --ink:#302d26;
+      --muted:#777568; --line:#e8e2d6;
+      --gradient:linear-gradient(135deg,#40583d 0%,#71875c 52%,#a47b59 100%);
+      --shadow:0 12px 35px rgba(57,66,45,.10);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--cream);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+    button,input{font:inherit} button{cursor:pointer} a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+    .top-note{padding:8px 12px;text-align:center;color:#fff;background:var(--gradient);font-size:12px}
+    header{position:sticky;top:0;z-index:10;background:rgba(250,247,239,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand img{display:block;width:178px;max-width:48vw}
+    .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--green)}
+    .cart-link{border:0;border-radius:999px;padding:10px 15px;color:#fff;background:var(--green);font-weight:700}
+    .hero{padding:38px 0 25px}
+    .hero-card{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:330px;border-radius:28px;background:linear-gradient(120deg,#e8eddf,#f3e5d2);box-shadow:var(--shadow)}
+    .hero-copy{padding:34px clamp(22px,5vw,58px)}
+    .eyebrow{color:var(--brown);font-size:12px;font-weight:800;letter-spacing:.16em}
+    h1{margin:10px 0 12px;color:var(--green);font-family:Georgia,serif;font-size:clamp(36px,6vw,58px);line-height:1.08}
+    .hero-copy p{color:#615d50;max-width:390px}
+    .primary-btn{display:inline-flex;border:0;border-radius:999px;padding:12px 21px;color:#fff;background:var(--gradient);font-weight:700}
+    .hero-art{width:100%;height:100%;min-height:280px;object-fit:cover}
+    .section{padding:32px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .section-head h2{margin:0;color:var(--green);font-size:25px}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .category-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+    .category{padding:14px 8px;text-align:center;border:1px solid var(--line);border-radius:18px;background:#fffdf8;color:var(--green);font-weight:700;font-size:13px}
+    .category span{display:block;font-size:25px;margin-bottom:4px}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fffdf9;box-shadow:0 5px 20px rgba(50,45,30,.04)}
+    .product-visual{height:190px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e8eddf,#f0e2d1)}
+    .product-visual img{width:100%;height:100%;object-fit:cover}
+    .product-placeholder{width:100%;height:100%;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;background:var(--gradient);font-family:Georgia,serif;font-size:23px}
+    .product-info{padding:16px}.product-info h3{margin:0 0 5px;font-size:17px;color:var(--green)}
+    .product-info p{min-height:42px;margin:0 0 12px;color:var(--muted);font-size:13px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-weight:800}.add-btn{border:0;border-radius:999px;padding:9px 13px;color:#fff;background:var(--green);font-size:12px;font-weight:700}
+    .add-btn:disabled{background:#aaa;cursor:not-allowed}
+    .panel{padding:20px;border:1px solid var(--line);border-radius:22px;background:#fffdf9;box-shadow:var(--shadow)}
+    .cart-empty{padding:20px 5px;color:var(--muted);text-align:center}
+    .cart-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .cart-row:last-child{border-bottom:0}.cart-name{font-weight:700}.cart-unit{display:block;color:var(--muted);font-size:12px}
+    .quantity{display:flex;align-items:center;gap:8px}.quantity button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--green)}
+    .remove-btn{border:0;background:transparent;color:#9a6c52;font-size:12px}
+    .total-line{display:flex;justify-content:space-between;padding-top:16px;margin-top:10px;border-top:1px solid var(--line);font-weight:800;font-size:18px}
+    .order-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .field label{display:block;margin-bottom:6px;color:var(--green);font-size:13px;font-weight:700}
+    .field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;outline-color:var(--green2);background:#fff}
+    .order-submit{grid-column:1/-1;width:100%;border:0;border-radius:13px;padding:14px;color:#fff;background:var(--gradient);font-weight:800}
+    .order-submit:disabled{opacity:.6;cursor:wait}.notice{margin-top:12px;color:var(--muted);font-size:12px}
+    .success{display:none;padding:20px;border-radius:18px;color:var(--green);background:var(--sage);text-align:center}
+    footer{margin-top:35px;padding:32px 0;color:#e9e6d9;background:#354a35;text-align:center;font-size:12px}
+    footer strong{display:block;margin-bottom:7px;font-family:Georgia,serif;font-size:24px}
+    @media(max-width:700px){
+      .nav-links a:not(.cart-link){display:none}.hero{padding-top:18px}
+      .hero-card{grid-template-columns:1fr}.hero-art{grid-row:1;min-height:190px;max-height:220px}
+      .hero-copy{padding:24px}.product-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+      .product-visual{height:145px}.product-info{padding:12px}.product-info h3{font-size:15px}
+      .product-info p{font-size:12px;min-height:56px}.product-bottom{align-items:start;flex-direction:column}
+      .category-row{gap:7px}.category{font-size:11px;padding:12px 3px}
+      .order-form{grid-template-columns:1fr}.cart-row{grid-template-columns:1fr auto}
+      .cart-row .remove-btn{grid-column:1/-1;justify-self:end}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">차 한 잔의 여유, 고양이처럼 포근한 하루 · T-Cat</div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#"><img src="img/logo.svg" alt="T-Cat 티룸"></a>
+    <nav class="nav-links"><a href="#products">차 소개</a><a href="#about">브랜드</a><a class="cart-link" href="#cart">장바구니 <span id="cart-count">0</span></a></nav>
+  </div></header>
+
+  <main>
+    <section class="wrap hero"><div class="hero-card">
+      <div class="hero-copy"><div class="eyebrow">A LITTLE PAUSE, A LOT OF TEA</div>
+        <h1>Tea time,<br>Cat time.</h1>
+        <p>좋은 찻잎과 따뜻한 쉼이 있는 곳. T-Cat에서 오늘의 차 한 잔을 골라보세요.</p>
+        <a class="primary-btn" href="#products">차 구경하기</a>
+      </div>
+      <img class="hero-art" src="img/hero-cat.png" alt="차와 함께 쉬고 있는 고양이 일러스트">
+    </div></section>
+
+    <section class="wrap section" id="products">
+      <div class="section-head"><div><h2>오늘의 티 셀렉션</h2><p>취향에 맞는 차를 천천히 골라보세요.</p></div></div>
+      <div class="category-row"><div class="category"><span>🫖</span>홍차</div><div class="category"><span>🍃</span>녹차</div><div class="category"><span>🌼</span>허브티</div><div class="category"><span>🎁</span>선물 세트</div></div>
+      <div class="product-grid" id="product-list"><p>상품을 불러오는 중입니다.</p></div>
+    </section>
+
+    <section class="wrap section" id="cart">
+      <div class="section-head"><div><h2>장바구니</h2><p>담은 상품과 수량을 확인해 주세요.</p></div></div>
+      <div class="panel">
+        <div id="cart-items" class="cart-empty">장바구니가 비어 있습니다.</div>
+        <div class="total-line"><span>총 주문 금액</span><span id="cart-total">0원</span></div>
+        <form class="order-form" id="order-form">
+          <div class="field"><label for="customer-name">주문자 이름</label><input id="customer-name" name="customer_name" type="text" maxlength="60" autocomplete="name" placeholder="이름을 입력해 주세요" required></div>
+          <div class="field"><label for="customer-contact">연락처</label><input id="customer-contact" name="contact" type="tel" maxlength="40" autocomplete="tel" placeholder="연락 가능한 번호" required></div>
+          <button class="order-submit" id="order-submit" type="submit">주문 내용 보내기</button>
+        </form>
+        <p class="notice">※ 연습용 쇼핑몰입니다. 실제 결제는 진행되지 않으며 주문 정보는 Supabase에 저장됩니다.</p>
+        <div class="success" id="success-message" role="status" aria-live="polite"><h3>주문이 접수되었습니다 ☕</h3><p>주문 내용을 보내주셔서 감사합니다. T-Cat에서 포근한 하루 보내세요!</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about"><div class="panel about-panel">
+      <div><div class="eyebrow">WELCOME TO T-CAT</div><h2 style="color:var(--green)">차와 고양이가 만드는<br>작은 쉼표</h2><p style="color:var(--muted)">바쁜 하루 속 잠깐의 여유를 위해, T-Cat은 향긋한 차를 소개합니다.</p></div>
+      <img src="img/cat-sitting.png" alt="편안하게 앉아 있는 고양이" style="width:100%;max-height:220px;object-fit:contain">
+    </div></section>
+  </main>
+  <footer><div class="wrap"><strong>T-Cat</strong>차와 고양이가 있는 작은 티룸<br>본 사이트는 포트폴리오 및 기능 연습용 쇼핑몰입니다.</div></footer>
+
+  <!-- Supabase 연결 정보: 아래 두 값만 본인 프로젝트 값으로 변경하세요. -->
+  <script>
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /* [수정 안내] 상품은 Supabase products 표에서 불러옵니다.
+       연결 정보가 비어 있거나 연결에 실패하면 아래 샘플 상품으로 미리보기를 표시합니다. */
+    const configured = SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR_") && SUPABASE_KEY &&
+      !SUPABASE_KEY.includes("YOUR_");
+    const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    const sampleProducts = [
+      {id:1,name:"얼그레이 홍차",price:12000,description:"베르가못 향이 은은한 클래식 홍차 50g",image_url:"img/tea-black.svg",is_available:true},
+      {id:2,name:"다즐링 홍차",price:15000,description:"산뜻한 머스캣 향의 홍차 40g",image_url:"img/tea-black.svg",is_available:true},
+      {id:3,name:"제주 세작 녹차",price:18000,description:"제주 봄 찻잎으로 만든 부드러운 녹차 40g",image_url:"img/tea-green.svg",is_available:true},
+      {id:4,name:"현미 녹차",price:9000,description:"구수한 현미와 녹차의 조화 50g",image_url:"img/tea-green.svg",is_available:true},
+      {id:5,name:"캐모마일 블렌드",price:11000,description:"편안한 향을 즐기는 허브 블렌드 30g",image_url:"img/tea-herbal.svg",is_available:true},
+      {id:6,name:"티타임 선물 세트",price:29000,description:"다양한 차를 담은 선물용 구성",image_url:"img/gift-set.svg",is_available:true}
+    ];
+    let products = [];
+    // 장바구니는 서버가 아닌 현재 브라우저의 localStorage에만 저장합니다.
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("tcat-cart") || "[]"); if (!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
+
+    const money = n => Number(n).toLocaleString("ko-KR") + "원";
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    async function loadProducts() {
+      const list = document.getElementById("product-list");
+      if (!db) {
+        products = sampleProducts;
+        list.insertAdjacentHTML("beforebegin", '<p class="notice">Supabase 연결 전 미리보기 상품을 표시하고 있습니다.</p>');
+      } else {
+        const {data,error} = await db.from("products")
+          .select("id,name,price,description,image_url,is_available")
+          .eq("is_available",true).order("id",{ascending:true});
+        if (error) {
+          console.error("상품 조회 오류:",error);
+          products = sampleProducts;
+          list.insertAdjacentHTML("beforebegin", '<p class="notice">상품을 불러오지 못해 예시 상품을 표시합니다. Supabase 설정과 products 조회 정책을 확인해 주세요.</p>');
+        } else products = data || [];
+      }
+      drawProducts();
+    }
+
+    function drawProducts() {
+      const list = document.getElementById("product-list");
+      if (!products.length) { list.innerHTML='<p class="cart-empty">현재 판매 중인 상품이 없습니다.</p>'; return; }
+      list.innerHTML = products.map(p => {
+        const visual = p.image_url
+          ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" onerror="this.parentElement.innerHTML='<div class=&quot;product-placeholder&quot;>${safe(p.name)}</div>'">`
+          : `<div class="product-placeholder">${safe(p.name)}</div>`;
+        return `<article class="product"><div class="product-visual">${visual}</div><div class="product-info">
+          <h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><div class="product-bottom">
+          <span class="price">${money(p.price)}</span><button class="add-btn" type="button" onclick="addToCart(${Number(p.id)})">장바구니 담기</button>
+          </div></div></article>`;
+      }).join("");
+    }
+
+    /* 장바구니 기능: 추가, 수량 변경, 삭제, 합계 */
+    function saveCart() { localStorage.setItem("tcat-cart",JSON.stringify(cart)); drawCart(); }
+    function addToCart(id) {
+      const p=products.find(x=>Number(x.id)===Number(id)); if(!p) return;
+      const found=cart.find(x=>Number(x.id)===Number(id));
+      if(found) found.quantity+=1; else cart.push({id:p.id,name:p.name,price:Number(p.price),quantity:1});
+      saveCart();
+    }
+    function changeQuantity(id,delta) {
+      const item=cart.find(x=>Number(x.id)===Number(id)); if(!item)return;
+      item.quantity+=delta; if(item.quantity<=0) cart=cart.filter(x=>Number(x.id)!==Number(id)); saveCart();
+    }
+    function removeFromCart(id) { cart=cart.filter(x=>Number(x.id)!==Number(id)); saveCart(); }
+    function drawCart() {
+      const area=document.getElementById("cart-items");
+      const count=cart.reduce((s,x)=>s+x.quantity,0);
+      const total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
+      document.getElementById("cart-count").textContent=count;
+      document.getElementById("cart-total").textContent=money(total);
+      if(!cart.length){area.className="cart-empty";area.textContent="장바구니가 비어 있습니다.";return;}
+      area.className="";
+      area.innerHTML=cart.map(x=>`<div class="cart-row"><div><span class="cart-name">${safe(x.name)}</span><span class="cart-unit">${money(x.price)} · 합계 ${money(x.price*x.quantity)}</span></div>
+        <div class="quantity"><button type="button" aria-label="수량 줄이기" onclick="changeQuantity(${Number(x.id)},-1)">−</button><strong>${x.quantity}</strong><button type="button" aria-label="수량 늘리기" onclick="changeQuantity(${Number(x.id)},1)">＋</button></div>
+        <button class="remove-btn" type="button" onclick="removeFromCart(${Number(x.id)})">삭제</button></div>`).join("");
+    }
+
+    /* 주문 저장: INSERT만 수행하며 저장된 주문 행을 다시 조회하지 않습니다. */
+    document.getElementById("order-form").addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(!cart.length){alert("장바구니에 상품을 먼저 담아 주세요.");return;}
+      if(!db){alert("index.html의 SUPABASE_URL과 SUPABASE_KEY에 공개 키 정보를 입력해 주세요.");return;}
+      const name=document.getElementById("customer-name").value.trim();
+      const contact=document.getElementById("customer-contact").value.trim();
+      if(!name||!contact){alert("주문자 이름과 연락처를 입력해 주세요.");return;}
+      const total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
+      const order={
+        customer_name:name, contact:contact,
+        items:cart.map(x=>({product_id:x.id,product_name:x.name,unit_price:x.price,quantity:x.quantity})),
+        total:total
+      };
+      const button=document.getElementById("order-submit");
+      button.disabled=true; button.textContent="주문 저장 중...";
+      try {
+        // .insert(order)만 호출합니다. .select()를 이어 붙이지 않습니다.
+        const {error}=await db.from("orders").insert(order);
+        if(error) throw error;
+        cart=[]; saveCart();
+        document.getElementById("order-form").reset();
+        document.getElementById("success-message").style.display="block";
+        document.getElementById("success-message").scrollIntoView({behavior:"smooth",block:"center"});
+      } catch(error) {
+        console.error("주문 저장 오류:",error);
+        alert("주문 저장에 실패했습니다. Supabase URL·공개 키와 orders 추가 정책을 확인해 주세요.");
+      } finally {
+        button.disabled=false; button.textContent="주문 내용 보내기";
+      }
+    });
+
+    loadProducts();
+    drawCart();
+  </script>
+</body>
+</html>
